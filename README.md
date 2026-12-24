@@ -2,7 +2,7 @@
 
 [Open the screening room](https://crimson227.github.io/selected-films/)
 
-Visual direction and production by Shengzhe Hu. These silent portfolio editions preserve the timing of the original films. Some frames have been cropped to remove embedded subtitles.
+Visual direction and production by Shengzhe Hu. The original soundtracks have been omitted for copyright reasons. These silent portfolio editions preserve the timing of the original films. Some frames have been cropped to remove embedded subtitles.
 
 - [POWER — Ex Voto](https://crimson227.github.io/selected-films/#power)
 - [I.F.L.T. — After the Last Wash](https://crimson227.github.io/selected-films/#iflt)
