@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Films — Shengzhe Hu</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4vw 3em;background:#121310;color:#f2f3eb;max-width:1500px;font:16px Arial,sans-serif}
+header,footer,.caption{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer,small{font:13px monospace;letter-spacing:.04em}header{padding:22px 0;border-bottom:1px solid #666}
+a{color:#d1fd47;text-decoration:none}a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:1fr 26%;gap:3vw;margin:36px 0}
+video{background:black;display:block;width:100%;aspect-ratio:16/9;max-height:68vh}
+h1{font-size:clamp(36px,5.5vw,88px);letter-spacing:-.055em;margin:18px 0 0;line-height:1}p{color:#bdc0b7;margin:10px 0}small{color:#d1fd47}
+nav a{display:flex;align-items:center;color:inherit;gap:14px;padding:12px 0;border-bottom:1px solid #464740}
+nav a:first-child{padding-top:0}nav img{width:40%;aspect-ratio:16/9;object-fit:cover}
+nav span{font-weight:bold;font-size:clamp(14px,1.3vw,22px)}nav small{display:block;margin-top:7px;color:#afafa6}
+[aria-current=true] span,[aria-current=true] small{color:#d1fd47}
+footer{border-top:1px solid #666;padding:18px 0;color:#c8c9c1;line-height:1.6}
+@media(max-width:850px){main{display:block;margin-top:20px}nav{margin-top:24px}nav img{width:112px}footer{display:block}header,footer,small{font-size:11px}}
+</style>
+<header><b>SHENGZHE HU</b><a href="https://github.com/Crimson227">GITHUB ↗</a></header>
+<main><section><video playsinline controls preload="none"></video><div class="caption"><h1></h1><small>VISUAL EDITION</small></div><p></p></section><nav aria-label="Selected films"></nav></main>
+<footer><span>Visual direction and production by Shengzhe Hu<br>These portfolio editions are presented without sound.</span><a href="https://github.com/Crimson227/selected-films">SELECTED FILMS ↗</a></footer>
+<script>
+const films=[['power','POWER','Ex Voto · Director’s cut','04:52'],['iflt','I.F.L.T.','After the Last Wash','04:12'],['showtime','SHOWTIME','No Rehearsal','04:52'],['chakra','THE CHAKRA','A Counterfeit Dawn','03:12'],['runaway','RUNAWAY','Departure','09:08']];
+const q=s=>document.querySelector(s),v=q('video');
+for(const [id,title,sub,duration] of films){
+const a=document.createElement('a');a.href='#'+id;a.innerHTML='<img alt="" src="'+id+'.jpg"><span>'+title+'<small>'+duration+'</small></span>';q('nav').append(a)}
+function select(){
+const [id,title,sub]=films.find(f=>f[0]===location.hash.slice(1))||films[0];
+v.pause();v.poster=id+'.jpg';v.src=id+'.mp4';v.setAttribute('aria-label',title+' — silent film');q('h1').textContent=title;q('p').textContent=sub;document.title=title+' — Shengzhe Hu';
+for(const a of q('nav').children)a.setAttribute('aria-current',a.hash==='#'+id);window.scrollTo(0,0)}
+onhashchange=select;select()
+</script></html>
